@@ -9,7 +9,7 @@ import { API_KEY_SESSION_KEY } from "../constants";
  * Abstract guard that extends ApiKeyGuard with a resolve() hook.
  *
  * Extend this class to load your application context (user, organization, etc.)
- * from the validated API key. The result is stored on `request.apiKeySession`
+ * from the validated API key. The result is stored on `request[API_KEY_SESSION_KEY]`
  * and is accessible via the @ApiKeySession() parameter decorator.
  *
  * @example
@@ -39,7 +39,7 @@ export abstract class ApiKeyStrategyGuard extends ApiKeyGuard {
     await super.canActivate(context);
 
     const request = context.switchToHttp().getRequest();
-    const apiKey: ApiKeyEntity = request.apiKey;
+    const apiKey: ApiKeyEntity = request[API_KEY_SESSION_KEY];
 
     // Call the consumer-defined resolve hook and attach result to request
     request[API_KEY_SESSION_KEY] = await this.resolve(apiKey, request);
@@ -49,7 +49,7 @@ export abstract class ApiKeyStrategyGuard extends ApiKeyGuard {
 
   /**
    * Implement this method to resolve your application context from the validated API key.
-   * The return value is stored on `request.apiKeySession`.
+   * The return value is stored on `request[API_KEY_SESSION_KEY]`.
    *
    * @param apiKey - The validated ApiKeyEntity (with actions loaded)
    * @param request - The raw HTTP request object

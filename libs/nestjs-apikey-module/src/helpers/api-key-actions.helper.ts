@@ -9,7 +9,7 @@ import { ApiKeyActionRule } from "../decorators/api-key-actions.decorator";
  * - string[] rule      → the key must have ALL actions in the array (AND group)
  *
  * @example
- * // Passes if granted has 'Read' OR ('Create' AND 'BillingRead')
+ * Passes if granted has 'Read' OR ('Create' AND 'BillingRead')
  * evaluateApiKeyActions(['Read', ['Create', 'BillingRead']], grantedActions)
  */
 export function evaluateApiKeyActions(

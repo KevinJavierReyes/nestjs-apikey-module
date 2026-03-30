@@ -9,7 +9,7 @@ import { ApiKeyService } from "../services/api-key.service";
 import { ApiKeyEntity } from "../entities/api-key.entity";
 import { ApiKeyActionRule } from "../decorators/api-key-actions.decorator";
 import { evaluateApiKeyActions } from "../helpers/api-key-actions.helper";
-import { API_KEY_ACTIONS_KEY } from "../constants";
+import { API_KEY_ACTIONS_KEY, API_KEY_SESSION_KEY } from "../constants";
 
 @Injectable()
 export class ApiKeyGuard implements CanActivate {
@@ -27,16 +27,11 @@ export class ApiKeyGuard implements CanActivate {
       throw new UnauthorizedException("Missing x-api-key header.");
     }
 
-    // 2. Validate key — always throw 401 regardless of internal error type
-    let apiKey: ApiKeyEntity;
-    try {
-      apiKey = await this.apiKeyService.validate({
-        value: rawKey,
-        ip: request.ip,
-      });
-    } catch {
-      throw new UnauthorizedException("Invalid or expired API key.");
-    }
+    // 2. Validate key (get ApiKeyEntity if exists, active, not expired, and matches hash)
+    let apiKey = await this.apiKeyService.validate({
+      value: rawKey,
+      ip: request.ip,
+    });
 
     // 3. Check action rules from @ApiKeyActions() decorator
     const rules = this.reflector.get<ApiKeyActionRule[]>(
@@ -52,8 +47,8 @@ export class ApiKeyGuard implements CanActivate {
       );
     }
 
-    // 4. Attach entity to request for downstream use (e.g. ApiKeyStrategyGuard)
-    request.apiKey = apiKey;
+    // 4. Attach the validated ApiKeyEntity to the request for downstream handlers and guards
+    request[API_KEY_SESSION_KEY] = apiKey;
 
     return true;
   }

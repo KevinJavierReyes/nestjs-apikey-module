@@ -25,6 +25,11 @@ export class ApiKeyExpiryTask {
     this.registerJob();
   }
 
+  /**
+   * Register the cron job to mark expired API keys. The schedule can be configured via module options, or disabled entirely.
+   *
+   * @returns {void}
+   */
   private registerJob(): void {
     if (this.options.expiryCron === false) return;
 
@@ -37,6 +42,11 @@ export class ApiKeyExpiryTask {
     this.logger.log(`API key expiry job scheduled: "${expression}"`);
   }
 
+  /**
+   * Mark expired API keys as EXPIRED
+   *
+   * @returns {Promise<void>}
+   */
   async markExpiredKeys(): Promise<void> {
     const now = new Date();
 

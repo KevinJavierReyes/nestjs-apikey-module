@@ -9,7 +9,7 @@ import { API_KEY_ACTIONS_KEY } from "../constants";
  * The first level is OR: passing any one rule is enough.
  *
  * @example
- * // Passes if the key has 'Read' OR ('Create' AND 'BillingRead')
+ * Passes if the key has 'Read' OR ('Create' AND 'BillingRead')
  * @ApiKeyActions('Read', ['Create', 'BillingRead'])
  */
 export type ApiKeyActionRule = string | string[];

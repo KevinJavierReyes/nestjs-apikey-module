@@ -55,7 +55,9 @@ export class ApiKeyService {
       secretHash,
       secretLast4,
       status: API_KEY_STATUS.ACTIVE,
-      expiresAt: data.expiresInDays ? calculateExpiryDate(data.expiresInDays) : null,
+      expiresAt: data.expiresInDays
+        ? calculateExpiryDate(data.expiresInDays)
+        : null,
     });
 
     const saved = await this.apiKeyRepo.save(apiKey);
