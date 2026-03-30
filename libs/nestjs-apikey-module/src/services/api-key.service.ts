@@ -21,6 +21,7 @@ import {
 import { API_KEY_MODULE_OPTIONS } from "../constants";
 import { generateSecret, hashSecret } from "../utils/secret.util";
 import { generateKey } from "../utils/key.util";
+import { calculateExpiryDate } from "../utils/expiry.util";
 
 @Injectable()
 export class ApiKeyService {
@@ -54,7 +55,7 @@ export class ApiKeyService {
       secretHash,
       secretLast4,
       status: API_KEY_STATUS.ACTIVE,
-      expiresAt: data.expiresAt ? new Date(data.expiresAt) : null,
+      expiresAt: data.expiresInDays ? calculateExpiryDate(data.expiresInDays) : null,
     });
 
     const saved = await this.apiKeyRepo.save(apiKey);
@@ -234,5 +235,43 @@ export class ApiKeyService {
    */
   async removeByKeyPrefix(keyPrefix: string): Promise<void> {
     await this.apiKeyRepo.delete({ keyPrefix });
+  }
+
+  /**
+   * Expire API keys that have passed their expiration date (can be run as a scheduled job)
+   *
+   * @returns {Promise<void>}
+   */
+  async expireKeys(): Promise<void> {
+    await this.apiKeyRepo
+      .createQueryBuilder()
+      .update(ApiKeyEntity)
+      .set({ status: API_KEY_STATUS.EXPIRED })
+      .where("status = :activeStatus", { activeStatus: API_KEY_STATUS.ACTIVE })
+      .andWhere("expires_at IS NOT NULL AND expires_at < :now", {
+        now: new Date(),
+      })
+      .execute();
+  }
+
+  /**
+   * Expire API keys by key prefix that have passed their expiration date (can be run as a scheduled job)
+   *
+   * @param {string} keyPrefix The key prefix of the API keys
+   * @returns {Promise<void>}
+   */
+  async expireByKeyPrefix(keyPrefix: string): Promise<void> {
+    await this.apiKeyRepo
+      .createQueryBuilder()
+      .update(ApiKeyEntity)
+      .set({ status: API_KEY_STATUS.EXPIRED })
+      .where("key_prefix = :keyPrefix", { keyPrefix })
+      .andWhere("status = :activeStatus", {
+        activeStatus: API_KEY_STATUS.ACTIVE,
+      })
+      .andWhere("expires_at IS NOT NULL AND expires_at < :now", {
+        now: new Date(),
+      })
+      .execute();
   }
 }

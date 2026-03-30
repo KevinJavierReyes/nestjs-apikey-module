@@ -19,11 +19,13 @@
     "test:cov": "jest --coverage"
   },
   "dependencies": {
-    "bcryptjs": "3.0.3"
+    "bcryptjs": "3.0.3",
+    "luxon": "^3.7.2"
   },
   "peerDependencies": {
     "@nestjs/common": "^11.0.0",
     "@nestjs/core": "^11.0.0",
+    "@nestjs/schedule": "^6.0.0",
     "@nestjs/swagger": "^11.0.0",
     "@nestjs/typeorm": "^11.0.0",
     "class-transformer": "^0.5.1",
@@ -37,8 +39,10 @@
     "@nestjs/core": "^11.0.0",
     "@nestjs/swagger": "^11.0.0",
     "@nestjs/testing": "^11.0.0",
+    "@nestjs/schedule": "^6.0.0",
     "@nestjs/typeorm": "^11.0.0",
     "@types/bcryptjs": "^3.0.0",
+    "@types/luxon": "^3.7.1",
     "@types/jest": "^29.0.0",
     "@types/node": "^20.0.0",
     "class-transformer": "^0.5.1",

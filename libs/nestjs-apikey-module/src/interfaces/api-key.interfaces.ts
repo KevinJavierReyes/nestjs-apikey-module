@@ -8,6 +8,12 @@ export interface IApiKeyModuleOptions {
   keyPrefix?: string;
   /** Rondas de bcrypt para hashear el secret. Default: 12 */
   bcryptSaltRounds?: number;
+  /**
+   * Expresión cron para el job que marca las keys expiradas.
+   * Default: '0 0 * * *' (medianoche todos los días).
+   * Pasar false para deshabilitar el job completamente.
+   */
+  expiryCron?: string | false;
 }
 
 export interface IApiKeyModuleAsyncOptions extends Pick<
@@ -25,7 +31,11 @@ export interface IApiKeyModuleAsyncOptions extends Pick<
 export interface ICreateApiKeyOptions {
   name: string;
   actions: string[];
-  expiresAt?: string; // ISO 8601 format
+  /**
+   * Number of days until the key expires (expires at end of day in UTC).
+   * Omit for a non-expiring key.
+   */
+  expiresInDays?: number;
 }
 
 export interface ICreateApiKeyResult {

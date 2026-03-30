@@ -1,8 +1,10 @@
 import { DynamicModule, Module } from "@nestjs/common";
 import { TypeOrmModule } from "@nestjs/typeorm";
+import { ScheduleModule } from "@nestjs/schedule";
 import { ApiKeyEntity } from "./entities/api-key.entity";
 import { ApiKeyActionEntity } from "./entities/api-key-action.entity";
 import { ApiKeyService } from "./services/api-key.service";
+import { ApiKeyExpiryTask } from "./tasks/api-key-expiry.task";
 import {
   IApiKeyModuleAsyncOptions,
   IApiKeyModuleOptions,
@@ -25,10 +27,11 @@ export class ApiKeyModule {
   static forRoot(options: IApiKeyModuleOptions = {}): DynamicModule {
     return {
       module: ApiKeyModule,
-      imports: [TYPEORM_FEATURE],
+      imports: [TYPEORM_FEATURE, ScheduleModule.forRoot()],
       providers: [
         { provide: API_KEY_MODULE_OPTIONS, useValue: options },
         ApiKeyService,
+        ApiKeyExpiryTask,
       ],
       exports: [ApiKeyService],
     };
@@ -50,7 +53,7 @@ export class ApiKeyModule {
   static forRootAsync(options: IApiKeyModuleAsyncOptions): DynamicModule {
     return {
       module: ApiKeyModule,
-      imports: [...(options.imports ?? []), TYPEORM_FEATURE],
+      imports: [...(options.imports ?? []), TYPEORM_FEATURE, ScheduleModule.forRoot()],
       providers: [
         {
           provide: API_KEY_MODULE_OPTIONS,
@@ -58,6 +61,7 @@ export class ApiKeyModule {
           inject: options.inject ?? [],
         },
         ApiKeyService,
+        ApiKeyExpiryTask,
       ],
       exports: [ApiKeyService],
     };
