@@ -13,7 +13,7 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "build": "nest build nestjs-apikey-module",
+    "build": "tsc -p libs/nestjs-apikey-module/tsconfig.lib.json",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage"
