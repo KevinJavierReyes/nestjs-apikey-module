@@ -1,0 +1,5 @@
+export enum API_KEY_STATUS {
+  ACTIVE = "ACTIVE",
+  REVOKED = "REVOKED",
+  EXPIRED = "EXPIRED",
+}

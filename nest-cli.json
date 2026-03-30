@@ -1,0 +1,16 @@
+{
+  "projects": {
+    "nestjs-apikey-module": {
+      "type": "library",
+      "root": "libs/nestjs-apikey-module",
+      "entryFile": "index",
+      "sourceRoot": "libs/nestjs-apikey-module/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/nestjs-apikey-module/tsconfig.lib.json"
+      }
+    }
+  },
+  "compilerOptions": {
+    "webpack": true
+  }
+}
