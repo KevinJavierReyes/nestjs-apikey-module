@@ -11,23 +11,29 @@ import {
 } from "./interfaces/api-key.interfaces";
 import { API_KEY_MODULE_OPTIONS } from "./constants";
 
-const TYPEORM_FEATURE = TypeOrmModule.forFeature([
-  ApiKeyEntity,
-  ApiKeyActionEntity,
-]);
-
 @Module({})
 export class ApiKeyModule {
+  /** Entidades que el módulo necesita registrar vía TypeORM. */
+  static readonly entities = [ApiKeyEntity, ApiKeyActionEntity] as const;
+
   /**
    * Sync settings
    *
    * @example
    * ApiKeyModule.forRoot({ keyPrefix: 'ak_prod_', bcryptSaltRounds: 12 })
+   *
+   * @example Usando tu propio wrapper de forFeature
+   * ApiKeyModule.forRoot({
+   *   typeOrmFeature: MyFeatureModule.register([...ApiKeyModule.entities]),
+   * })
    */
   static forRoot(options: IApiKeyModuleOptions = {}): DynamicModule {
+    const typeOrmFeature =
+      options.typeOrmFeature ??
+      TypeOrmModule.forFeature([...ApiKeyModule.entities]);
     return {
       module: ApiKeyModule,
-      imports: [TYPEORM_FEATURE, ScheduleModule.forRoot()],
+      imports: [typeOrmFeature, ScheduleModule.forRoot()],
       providers: [
         { provide: API_KEY_MODULE_OPTIONS, useValue: options },
         ApiKeyService,
@@ -51,9 +57,12 @@ export class ApiKeyModule {
    * })
    */
   static forRootAsync(options: IApiKeyModuleAsyncOptions): DynamicModule {
+    const typeOrmFeature =
+      options.typeOrmFeature ??
+      TypeOrmModule.forFeature([...ApiKeyModule.entities]);
     return {
       module: ApiKeyModule,
-      imports: [...(options.imports ?? []), TYPEORM_FEATURE, ScheduleModule.forRoot()],
+      imports: [...(options.imports ?? []), typeOrmFeature, ScheduleModule.forRoot()],
       providers: [
         {
           provide: API_KEY_MODULE_OPTIONS,

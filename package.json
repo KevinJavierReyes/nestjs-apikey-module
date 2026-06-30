@@ -1,9 +1,16 @@
 {
   "name": "nestjs-apikey-module",
-  "version": "0.0.1",
-  "description": "NestJS API key authentication module",
-  "author": "",
+  "version": "1.0.1",
+  "description": "NestJS API key authentication module — generation, validation, rotation, revocation and guard",
+  "author": "Kevin Javier Reyes",
   "license": "MIT",
+  "keywords": [
+    "nestjs",
+    "api-key",
+    "authentication",
+    "guard",
+    "typeorm"
+  ],
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [

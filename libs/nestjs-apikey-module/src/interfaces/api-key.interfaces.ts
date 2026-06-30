@@ -1,4 +1,4 @@
-import { ModuleMetadata } from "@nestjs/common";
+import { DynamicModule, ModuleMetadata } from "@nestjs/common";
 import { ApiKeyEntity } from "../entities/api-key.entity";
 
 // ─── Opciones del módulo ───────────────────────────────────────────────────────
@@ -14,6 +14,14 @@ export interface IApiKeyModuleOptions {
    * Pasar false para deshabilitar el job completamente.
    */
   expiryCron?: string | false;
+  /**
+   * Reemplaza el `TypeOrmModule.forFeature([ApiKeyEntity, ApiKeyActionEntity])`
+   * que el módulo importa por defecto. Útil si tu proyecto tiene un wrapper
+   * propio sobre `forFeature` que registra providers adicionales.
+   * El módulo provisto debe registrar los repos de `ApiKeyModule.entities`
+   * (mismos tokens que `getRepositoryToken`).
+   */
+  typeOrmFeature?: DynamicModule;
 }
 
 export interface IApiKeyModuleAsyncOptions extends Pick<
@@ -24,6 +32,8 @@ export interface IApiKeyModuleAsyncOptions extends Pick<
     ...args: any[]
   ) => Promise<IApiKeyModuleOptions> | IApiKeyModuleOptions;
   inject?: any[];
+  /** Ver `IApiKeyModuleOptions.typeOrmFeature`. */
+  typeOrmFeature?: DynamicModule;
 }
 
 // ─── Interfaces internas del servicio ─────────────────────────────────────────
