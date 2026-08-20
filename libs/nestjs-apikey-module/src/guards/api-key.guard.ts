@@ -6,7 +6,6 @@ import {
 } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
 import { ApiKeyService } from "../services/api-key.service";
-import { ApiKeyEntity } from "../entities/api-key.entity";
 import { ApiKeyActionRule } from "../decorators/api-key-actions.decorator";
 import { evaluateApiKeyActions } from "../helpers/api-key-actions.helper";
 import { API_KEY_ACTIONS_KEY, API_KEY_SESSION_KEY } from "../constants";
